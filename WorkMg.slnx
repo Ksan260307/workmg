@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkMg.Api/WorkMg.Api.csproj" />
+    <Project Path="src/WorkMg.Application/WorkMg.Application.csproj" />
+    <Project Path="src/WorkMg.Core/WorkMg.Core.csproj" />
+    <Project Path="src/WorkMg.Domain/WorkMg.Domain.csproj" />
+    <Project Path="src/WorkMg.Infrastructure/WorkMg.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorkMg.Tests/WorkMg.Tests.csproj" />
+  </Folder>
+</Solution>

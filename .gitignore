@@ -1,0 +1,17 @@
+# ビルド成果物
+bin/
+obj/
+publish/
+TestResults/
+CoverageReport/
+*.user
+*.suo
+
+# 実行時に作られるデータ
+data/
+*.jsonl
+
+# 開発環境
+.vs/
+.vscode/
+.idea/

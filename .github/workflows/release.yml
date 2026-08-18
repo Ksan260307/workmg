@@ -1,0 +1,70 @@
+name: リリース
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'リリースの版（例 v1.0.0）'
+        required: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: 配布物を作ってリリースする
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ソースを取得
+        uses: actions/checkout@v4
+
+      - name: .NET を用意
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 試験を通す
+        run: dotnet test --configuration Release
+
+      - name: 版を決める
+        id: version
+        run: echo "value=${{ github.event.inputs.version || github.ref_name }}" >> $GITHUB_OUTPUT
+
+      - name: 各環境向けに発行
+        run: |
+          for runtime in win-x64 linux-x64 osx-arm64; do
+            dotnet publish src/WorkMg.Api/WorkMg.Api.csproj \
+              --configuration Release --runtime "$runtime" --self-contained false \
+              --output "./publish/$runtime" \
+              -p:Version="${{ steps.version.outputs.value }}"
+            (cd ./publish && zip -r "../workmg-${{ steps.version.outputs.value }}-$runtime.zip" "$runtime")
+          done
+
+      - name: リリースを作成
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.value }}
+          name: 業務管理システム ${{ steps.version.outputs.value }}
+          files: workmg-*.zip
+          generate_release_notes: true
+          body: |
+            ## 使い方
+
+            1. お使いの環境向けの zip を展開します。
+            2. `dotnet WorkMg.Api.dll` を実行します。
+            3. ブラウザで `http://localhost:5000` を開きます。
+
+            .NET 10 のランタイムが必要です。
+
+            ## 履歴ファイルについて
+
+            変更の記録は `data/履歴.jsonl` に追記されます。
+            このファイルがあれば、いつでも同じ状態を組み立て直せます。
+            版を上げた場合は、記録した時と読み込む時で版が一致しないと読み込みを拒否します。

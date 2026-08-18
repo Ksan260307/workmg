@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\WorkMg.Application\WorkMg.Application.csproj" />
+  </ItemGroup>
+</Project>

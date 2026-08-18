@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務管理システム</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>業務管理システム</h1>
+  <div class="bar-right">
+    <label>利用者
+      <input id="利用者" value="admin" size="8">
+    </label>
+    <label>役割
+      <select id="役割"></select>
+    </label>
+    <button id="点検ボタン" class="ghost">履歴を点検</button>
+  </div>
+</header>
+
+<div id="通知" class="notice" hidden></div>
+
+<main class="layout">
+  <nav class="side">
+    <div id="区分一覧"></div>
+    <hr>
+    <button id="操作タブ" class="side-link">操作を登録する</button>
+    <button id="履歴タブ" class="side-link">変更履歴を見る</button>
+    <div class="side-note" id="情報"></div>
+  </nav>
+
+  <section class="content">
+    <!-- 一覧 -->
+    <div id="表画面">
+      <div class="head">
+        <h2 id="表題">一覧を選んでください</h2>
+        <div class="head-actions">
+          <button id="csvボタン" class="ghost" hidden>CSV で書き出す</button>
+        </div>
+      </div>
+      <form id="絞り込み" class="filters"></form>
+      <div class="table-wrap">
+        <table id="表">
+          <thead><tr id="表見出し"></tr></thead>
+          <tbody id="表本体"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="前ページ" class="ghost">前へ</button>
+        <span id="ページ表示"></span>
+        <button id="次ページ" class="ghost">次へ</button>
+        <label class="inline">表示件数
+          <select id="件数">
+            <option>20</option><option selected>50</option><option>100</option><option>200</option>
+          </select>
+        </label>
+        <input id="検索" placeholder="表の中を絞り込む" size="18">
+      </div>
+      <p class="hint">並び順・ページ・表示件数・絞り込みは画面の見せ方だけを変える設定です。集計結果や在庫数には影響しません。</p>
+    </div>
+
+    <!-- 操作 -->
+    <div id="操作画面" hidden>
+      <div class="head"><h2>操作を登録する</h2></div>
+      <form id="操作フォーム" class="op-form">
+        <label class="block">操作の種類
+          <select id="操作選択"></select>
+        </label>
+        <div id="操作説明" class="hint"></div>
+        <div id="操作入力"></div>
+        <div class="row">
+          <label class="block">実行者
+            <input id="実行者" value="admin">
+          </label>
+          <label class="block">日時（空欄なら現在時刻）
+            <input id="操作日時" type="datetime-local">
+          </label>
+        </div>
+        <label class="block">備考
+          <input id="操作備考" placeholder="任意">
+        </label>
+        <div class="row">
+          <button type="submit" class="primary">登録する</button>
+          <button type="button" id="試算ボタン" class="ghost">登録せずに試算する</button>
+        </div>
+      </form>
+      <div id="操作結果"></div>
+    </div>
+
+    <!-- 履歴 -->
+    <div id="履歴画面" hidden>
+      <div class="head"><h2>変更履歴</h2></div>
+      <p class="hint">この履歴だけがシステムの正本です。いまの状態は、この並びを先頭から順に適用して組み立てています。</p>
+      <div class="table-wrap">
+        <table id="履歴表">
+          <thead><tr><th>通し番号</th><th>日時</th><th>実行者</th><th>操作</th><th>内容</th></tr></thead>
+          <tbody id="履歴本体"></tbody>
+        </table>
+      </div>
+      <button id="履歴もっと" class="ghost">さらに読み込む</button>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
